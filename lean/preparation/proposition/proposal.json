@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite connected simple graph on $N\\ge 2$ vertices, and let $S_N=K_{1,N-1}$ be the star of the same order.",
+      "id": "graphs-and-star",
+      "lean_fragment": "∀ (n : ℕ) (hn : 2 ≤ n),\n      let center : Fin n := ⟨0, by omega⟩\n      let star : SimpleGraph (Fin n) :=\n        { Adj := fun i j => (i = center ∧ j ≠ center) ∨ (j = center ∧ i ≠ center)\n          symm := by\n            constructor\n            aesop\n          loopless := ⟨by\n            intro i h\n            exact h.elim (fun h => h.2 h.1) (fun h => h.2 h.1)⟩ }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $F=G$ or $F=S_N$, let $A_F$ be its adjacency matrix and let $\\lambda_{\\min}(A_F)$ be the least eigenvalue. Set $\\sigma_F^{*}=-1/\\lambda_{\\min}(A_F)$. Each connected graph in this comparison has an edge, so $\\lambda_{\\min}(A_F)<0$. For each $0<\\sigma<\\sigma_F^{*}$",
+      "id": "spectral-stability",
+      "lean_fragment": "let cutoff (H : SimpleGraph (Fin n)) : ℝ :=\n        -1 / Finset.univ.inf' ⟨center, Finset.mem_univ center⟩\n          (H.isHermitian_adjMatrix ℝ).eigenvalues",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $0<\\sigma<\\sigma_F^{*}$, use the equilibrium at dominance threshold one and the positive part of its scores:\n$$\\Gamma_F(\\sigma)=\\sigma(I+\\sigma A_F)^{-1}A_F\\mathbf{1},\n\\qquad q_{F,i}(\\sigma)=\\max\\{\\Gamma_{F,i}(\\sigma),0\\}.$$",
+      "id": "equilibrium-and-positive-part",
+      "lean_fragment": "let A := H.adjMatrix ℝ\n        let degrees : Fin n → ℝ := Matrix.mulVec A (fun _ => 1)\n        let gamma : Fin n → ℝ := s • Matrix.mulVec ((1 + s • A)⁻¹) degrees\n        let clipped (i : Fin n) : ℝ := max (gamma i) 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The probabilities and entropy are\n$$p_{F,i}(\\sigma)=\\frac{q_{F,i}(\\sigma)}{\\sum_{j\\in V(F)}q_{F,j}(\\sigma)},\\qquad\nH_F(\\sigma)=-\\sum_{i\\in V(F)}p_{F,i}(\\sigma)\\log_2 p_{F,i}(\\sigma),$$\nwith each zero-probability term taken to be zero. The equilibrium equation guarantees a positive denominator. If all scores were nonpositive, any vertex with a neighbor would have a positive score by that equation. The one-vertex graph has zero equilibrium at every parameter, so the probability normalization is undefined there.",
+      "id": "probabilities-and-entropy",
+      "lean_fragment": "let clipped (i : Fin n) : ℝ := max (gamma i) 0\n        let p (i : Fin n) : ℝ := clipped i / Finset.sum Finset.univ clipped\n        (Finset.sum Finset.univ (fun i => Real.negMulLog (p i))) / Real.log 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $x\\in(0,1)$, Zhang and Zhao conjecture that\n$$H_{S_N}\\!\\left(x\\sigma_{S_N}^{*}\\right)\\le H_G\\!\\left(x\\sigma_G^{*}\\right).$$\nHere $\\sigma_F^{*}$ is the stability cutoff of the graph $F$, and $H_F$ is its DomiRank entropy in bits. Dividing both sides by $\\log_2 N$ gives the comparison of normalized entropies in Remark 4.8.",
+      "id": "same-relative-intensity-comparison",
+      "lean_fragment": "∀ (G : SimpleGraph (Fin n)), G.Connected →\n        ∀ x : ℝ, 0 < x → x < 1 →\n          entropy star (x * cutoff star) ≤ entropy G (x * cutoff G)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-752007032ad028753f7d85074b7313522a89ebc9",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition states the conjecture for every finite connected simple graph with at least two vertices and every relative competition intensity strictly between zero and one. It compares the entropy of the same-order star with that of the given graph after clipping and normalizing the equilibrium scores.",
+      "credit": "Yingying Zhang and Chengye Zhao proposed Conjecture 4.7 in their 2026 paper and described the common relative intensity comparison and their numerical tests in Remark 4.8.",
+      "motivation": "The star is a candidate for the least uncertain DomiRank distribution among connected graphs of a given order. Measuring competition as a fraction of each graph’s stability cutoff makes the comparison meaningful across graphs with different cutoffs.",
+      "statement": "Let $G$ be a finite connected simple graph on $N\\ge 2$ vertices, and let $S_N=K_{1,N-1}$ be the star of the same order. For each $x\\in(0,1)$, Zhang and Zhao conjecture that\n$$H_{S_N}\\!\\left(x\\sigma_{S_N}^{*}\\right)\\le H_G\\!\\left(x\\sigma_G^{*}\\right).$$\nHere $\\sigma_F^{*}$ is the stability cutoff of the graph $F$, and $H_F$ is its DomiRank entropy in bits. Dividing both sides by $\\log_2 N$ gives the comparison of normalized entropies in Remark 4.8.",
+      "title": "Do stars minimize DomiRank entropy at fixed relative competition?"
+    },
+    "zh": {
+      "contribution": "Lean 命题量化所有至少有两个顶点的有限连通简单图以及严格介于零和一之间的相对竞争强度。它将各图的平衡分量取正部并归一化，然后比较同阶星图和给定图的熵。",
+      "credit": "Yingying Zhang 和 Chengye Zhao 在二零二六年的论文中提出猜想 4.7，并在备注 4.8 中说明如何按相同的相对竞争强度作比较以及他们所做的数值检验。",
+      "motivation": "同阶连通图的邻接谱可以不同，稳定性上界也可以不同。把竞争参数取为各图上界的相同比例，就可以比较星图和其他同阶连通图的 DomiRank 分布熵。",
+      "statement": "设 $G$ 是一张有 $N\\ge 2$ 个顶点的有限连通简单图，$S_N=K_{1,N-1}$ 是同阶星图。张、赵两位作者猜想，对每个 $x\\in(0,1)$，都有\n$$H_{S_N}\\!\\left(x\\sigma_{S_N}^{*}\\right)\\le H_G\\!\\left(x\\sigma_G^{*}\\right).$$\n其中 $\\sigma_F^{*}$ 是图 $F$ 的稳定性上界，$H_F$ 是以比特为单位的 DomiRank 熵。两边同除以 $\\log_2 N$，即得到备注 4.8 对归一化熵的比较。",
+      "title": "相对竞争强度相同时，星图的 DomiRank 熵是否最小？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-003101-9147-StarGraphsMinimizeDomiRankEntropy",
+  "review_scope": {
+    "boundary_cases": "A singleton has zero equilibrium and undefined probability normalization. The single-edge graph at order two is included. The intensity endpoints are excluded, and zero probabilities contribute zero to entropy.",
+    "correspondence": {
+      "conclusion": "At each common relative intensity the entropy of the star is at most the entropy of the arbitrary graph, with each entropy evaluated using that graph’s own cutoff.",
+      "correspondence": "Fin labels all graphs of a given order up to isomorphism. The Lean inverse, positive part and probability sum implement the source definitions. Equal graph order makes the normalized and bit-entropy comparisons equivalent.",
+      "definitions": "The least adjacency eigenvalue sets the cutoff. The real inverse equilibrium at dominance threshold one is clipped at zero and normalized to a probability distribution whose base-two Shannon entropy is computed.",
+      "hypotheses": "The graphs are finite, simple, undirected and connected, with a common order of at least two. Each relative competition intensity is a real number strictly between zero and one.",
+      "reviewer": "site-review-8hZwxmrQ5aZKSvT3hLJpy8cUFrd_-8yOw7pt_EALa7M",
+      "scope": "The reviewed proposition is the cross-graph minimum in Conjecture 4.7 as specified in Remark 4.8. The separate single-graph monotonicity question of Remark 4.6 has its own topic and fixed refutation.",
+      "source_statement": "Conjecture 4.7 on page 14 of arXiv version one states that the star minimizes DomiRank entropy among connected graphs. Remark 4.8 specifies the comparison at fixed order and common relative intensity."
+    },
+    "dependencies": "The source definitions come from Theorem 2.1, equations 3, 4 and 8, Remark 2.2, Algorithm 1, and section 6.3. The Lean statement uses Mathlib finite graph, matrix, real logarithm and finite sum definitions.",
+    "domains": "The natural order is at least two, graphs have that finite vertex set, and the real relative intensity lies strictly between zero and one. The star lies in the connected graph class at each such order.",
+    "nonvacuity": "An edge forces a negative least adjacency eigenvalue and therefore a positive cutoff. Every tested parameter gives an invertible equilibrium system, and the vertex equation forces at least one positive equilibrium score.",
+    "preparer": "site-publication-752007032ad028753f7d85074b7313522a89ebc9",
+    "reviewer": "site-review-8hZwxmrQ5aZKSvT3hLJpy8cUFrd_-8yOw7pt_EALa7M",
+    "source_sha256": "921ef3ec70bfbcdf12e2d7e088ee698cd14b8a2a2097e3bde194aa1796d94c60",
+    "target_digest": "4d2d9c24ab95687bcae3fd6dcf58f77e53d5e6ba5a66967d3665c23ae108d318"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yingying Zhang",
+      "Chengye Zhao"
+    ],
+    "locator": "Conjecture 4.7 and Remark 4.8 on page 14",
+    "path": "README.md",
+    "prior_credit": "Yingying Zhang and Chengye Zhao proposed the conjecture and reported numerical comparisons at matching relative competition strengths.",
+    "revision": "752007032ad028753f7d85074b7313522a89ebc9",
+    "sha256": "921ef3ec70bfbcdf12e2d7e088ee698cd14b8a2a2097e3bde194aa1796d94c60"
+  },
+  "source_digest": "921ef3ec70bfbcdf12e2d7e088ee698cd14b8a2a2097e3bde194aa1796d94c60",
+  "sources": {
+    "README.md": {
+      "sha256": "921ef3ec70bfbcdf12e2d7e088ee698cd14b8a2a2097e3bde194aa1796d94c60"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (n : ℕ) (hn : 2 ≤ n),\n      let center : Fin n := ⟨0, by omega⟩\n      let star : SimpleGraph (Fin n) :=\n        { Adj := fun i j => (i = center ∧ j ≠ center) ∨ (j = center ∧ i ≠ center)\n          symm := by\n            constructor\n            aesop\n          loopless := ⟨by\n            intro i h\n            exact h.elim (fun h => h.2 h.1) (fun h => h.2 h.1)⟩ }\n      let cutoff (H : SimpleGraph (Fin n)) : ℝ :=\n        -1 / Finset.univ.inf' ⟨center, Finset.mem_univ center⟩\n          (H.isHermitian_adjMatrix ℝ).eigenvalues\n      let entropy (H : SimpleGraph (Fin n)) (s : ℝ) : ℝ :=\n        let A := H.adjMatrix ℝ\n        let degrees : Fin n → ℝ := Matrix.mulVec A (fun _ => 1)\n        let gamma : Fin n → ℝ := s • Matrix.mulVec ((1 + s • A)⁻¹) degrees\n        let clipped (i : Fin n) : ℝ := max (gamma i) 0\n        let p (i : Fin n) : ℝ := clipped i / Finset.sum Finset.univ clipped\n        (Finset.sum Finset.univ (fun i => Real.negMulLog (p i))) / Real.log 2\n      ∀ (G : SimpleGraph (Fin n)), G.Connected →\n        ∀ x : ℝ, 0 < x → x < 1 →\n          entropy star (x * cutoff star) ≤ entropy G (x * cutoff G)\n",
+    "state": "preparing",
+    "target_digest": "4d2d9c24ab95687bcae3fd6dcf58f77e53d5e6ba5a66967d3665c23ae108d318"
+  },
+  "target_id": "proposition"
+}

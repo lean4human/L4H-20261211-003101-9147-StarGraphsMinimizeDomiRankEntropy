@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Two vertices give a single-edge star. A connected graph on two vertices is that same graph up to relabeling.",
+      "clause": "graphs-and-star",
+      "conclusion": "The reference star and each comparison graph use the same finite vertex set, so the comparison is always at one common graph order.",
+      "definitions": "The star uses vertex zero as its center and joins it to every other vertex. This symmetric and irreflexive relation is the complete bipartite graph with a singleton part.",
+      "dependencies": "Relabeling conjugates the adjacency matrix by a permutation matrix, permutes the equilibrium scores, and preserves their entropy and the spectral cutoff.",
+      "hypotheses": "The bound on the order supplies vertex zero and a leaf. Connectedness is imposed on the arbitrary comparison graph, and the star is connected through its center.",
+      "nonvacuity": "For every allowed order the star itself is a connected comparison graph. Every other finite graph of that order can be relabeled on the same vertex set.",
+      "quantifiers": "The graph order ranges over all natural numbers at least two. At each order the final binders range over every connected simple graph on that many labels.",
+      "scope_and_credit": "Remark 4.8 of Zhang and Zhao gives the comparison at a common vertex count. The mathematical question is their Conjecture 4.7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Relative intensities zero and one are excluded. The upper endpoint makes the identity plus scaled adjacency singular, and zero makes all equilibrium scores vanish.",
+      "clause": "spectral-stability",
+      "conclusion": "The negative reciprocal of the least eigenvalue is positive. Multiplying it by any admissible relative intensity produces a positive interior parameter for that graph.",
+      "definitions": "The real adjacency matrix of a simple undirected graph is symmetric. The infimum over its finite nonempty list of real eigenvalues is the least adjacency eigenvalue.",
+      "dependencies": "Theorem 2.1 and Remark 2.2 give the stability interval. At any interior parameter the least eigenvalue of the shifted matrix is strictly positive, so the matrix inverse is defined.",
+      "hypotheses": "A graph in the comparison has an edge. The vector supported on its endpoints with entries one and minus one has adjacency Rayleigh quotient minus one, forcing a negative least eigenvalue.",
+      "nonvacuity": "For every allowed graph, half of its positive cutoff is an admissible absolute parameter. The finite minimum exists because the vertex index type is inhabited.",
+      "quantifiers": "The cutoff is evaluated separately for the star and for each arbitrary connected graph when the common relative intensity is chosen.",
+      "scope_and_credit": "The stability definition comes from Zhang and Zhao, with the same cutoff notation in Proposition 6.4. Its additional hypotheses for a limiting result do not enter the comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative and zero scores both yield zero after clipping. The stability hypothesis places the parameter strictly away from the singular endpoint.",
+      "clause": "equilibrium-and-positive-part",
+      "conclusion": "The resulting real vector solves the equilibrium equation. Taking the maximum of each score and zero implements the paper algorithm’s clipping rule.",
+      "definitions": "Multiplication of adjacency by the all-ones vector gives degrees. The inverse shifted adjacency acts on degrees and is then scaled by the absolute competition parameter.",
+      "dependencies": "Equations 3 and 4 give the inverse and vertex expressions for the same equilibrium. Algorithm 1 steps 16 and 17 compute this inverse and clip its real scores.",
+      "hypotheses": "The paper fixes the dominance threshold at one. A positive parameter strictly below the graph cutoff makes the shifted adjacency matrix invertible.",
+      "nonvacuity": "If every score were nonpositive, the vertex equation would make every vertex with a neighbor have a positive score, since the parameter is positive and each summand is at least one.",
+      "quantifiers": "For each graph in the comparison the equilibrium is evaluated at its own interior parameter, and the positive part is taken separately at every vertex.",
+      "scope_and_credit": "This clause formalizes the equilibrium and positive-part conventions supplied by Zhang and Zhao for the entropy comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean’s negative product with logarithm evaluates to zero at probability zero. For a singleton the score is identically zero and the source probability normalization has zero denominator.",
+      "clause": "probabilities-and-entropy",
+      "conclusion": "The probabilities are nonnegative and sum to one. The Lean entropy agrees with the base-two Shannon entropy, including the contribution assigned to a zero probability.",
+      "definitions": "A probability is its clipped score divided by the sum of all clipped scores. The sum of negative probability times natural logarithm divided by the natural logarithm of two gives entropy in bits.",
+      "dependencies": "Algorithm 1 steps 17 through 19 clip the scores, divide by their sum, and compute entropy. Equation 8 gives the base-two formula.",
+      "hypotheses": "All clipped scores are nonnegative. The equilibrium argument and existence of an edge force a positive clipped score, so their sum is positive for every graph and parameter compared.",
+      "nonvacuity": "On the single-edge graph at every admissible parameter both equilibrium scores are equal and positive, so the distribution consists of two equal probabilities and its entropy is one bit.",
+      "quantifiers": "The denominator sums the clipped scores over every vertex of the current graph. The entropy then sums one probability contribution for each of those vertices.",
+      "scope_and_credit": "The entropy is that of the positive-part DomiRank distribution defined in the paper. The frozen target expresses it in bits at a common graph order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak inequality allows equality, including comparison with the star itself and the two-vertex case. Both relative-intensity endpoints lie outside the stated interval.",
+      "clause": "same-relative-intensity-comparison",
+      "conclusion": "The star’s entropy is at most the comparison graph’s entropy. The star itself is an admissible graph, so the asserted lower bound would be attained.",
+      "definitions": "Each argument is the common dimensionless intensity multiplied by the cutoff for the graph whose entropy is being evaluated.",
+      "dependencies": "The definition in section 6.3 divides the entropy by the base-two logarithm of the order. Dividing a same-order comparison by this common positive factor preserves its direction.",
+      "hypotheses": "The two graphs have equal order, so the base-two logarithm of the common order is positive and is the same normalizing factor on both sides.",
+      "nonvacuity": "The common relative interval is nonempty for every graph pair because both cutoffs are positive and the entropy normalization has positive denominator.",
+      "quantifiers": "The proposition quantifies over every allowed order, every connected simple comparison graph, and every real relative intensity strictly between zero and one.",
+      "scope_and_credit": "Zhang and Zhao state the minimum in Conjecture 4.7 and give the precise comparison rule in Remark 4.8. Their report of finite sampling supports the conjecture numerically.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7bdc94941c1e5951fb724cdd37563210a07bd0460086c740230e3b5488c44b23",
+  "repository": "lean4human/L4H-20261211-003101-9147-StarGraphsMinimizeDomiRankEntropy",
+  "reviewer_operation": "site-review-8hZwxmrQ5aZKSvT3hLJpy8cUFrd_-8yOw7pt_EALa7M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen original statement and its assumptions encode the complete universal comparison in Conjecture 4.7 and Remark 4.8. They retain every connected graph of a fixed order for which the source entropy is defined, both graph-specific cutoffs, every interior relative intensity, and the weak direction with equality allowed. The positive entropy normalizer and common positive order factor justify the forms used in Lean. The separate in-graph monotonicity question and the numerical comparisons have their own source roles.",
+  "source_digest": "921ef3ec70bfbcdf12e2d7e088ee698cd14b8a2a2097e3bde194aa1796d94c60",
+  "target_id": "proposition"
+}

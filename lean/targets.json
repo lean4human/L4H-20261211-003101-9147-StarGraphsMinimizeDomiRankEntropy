@@ -24,6 +24,30 @@
           "value": "这个猜想问，对于给定阶数和任一相对竞争强度，同阶星图的 DomiRank 熵是否给出所有连通图的熵下界。"
         }
       },
+      "review": {
+        "boundary_cases": "A singleton has zero equilibrium and undefined probability normalization. The single-edge graph at order two is included. The intensity endpoints are excluded, and zero probabilities contribute zero to entropy.",
+        "correspondence": {
+          "conclusion": "At each common relative intensity the entropy of the star is at most the entropy of the arbitrary graph, with each entropy evaluated using that graph’s own cutoff.",
+          "correspondence": "Fin labels all graphs of a given order up to isomorphism. The Lean inverse, positive part and probability sum implement the source definitions. Equal graph order makes the normalized and bit-entropy comparisons equivalent.",
+          "definitions": "The least adjacency eigenvalue sets the cutoff. The real inverse equilibrium at dominance threshold one is clipped at zero and normalized to a probability distribution whose base-two Shannon entropy is computed.",
+          "hypotheses": "The graphs are finite, simple, undirected and connected, with a common order of at least two. Each relative competition intensity is a real number strictly between zero and one.",
+          "reviewer": "site-review-8hZwxmrQ5aZKSvT3hLJpy8cUFrd_-8yOw7pt_EALa7M",
+          "scope": "The reviewed proposition is the cross-graph minimum in Conjecture 4.7 as specified in Remark 4.8. The separate single-graph monotonicity question of Remark 4.6 has its own topic and fixed refutation.",
+          "source_statement": "Conjecture 4.7 on page 14 of arXiv version one states that the star minimizes DomiRank entropy among connected graphs. Remark 4.8 specifies the comparison at fixed order and common relative intensity."
+        },
+        "dependencies": "The source definitions come from Theorem 2.1, equations 3, 4 and 8, Remark 2.2, Algorithm 1, and section 6.3. The Lean statement uses Mathlib finite graph, matrix, real logarithm and finite sum definitions.",
+        "domains": "The natural order is at least two, graphs have that finite vertex set, and the real relative intensity lies strictly between zero and one. The star lies in the connected graph class at each such order.",
+        "evidence": {
+          "audit_sha256": "e8d1c163c0d2ed68299388cdde8a273e49f4009c6ebd252ec4619a8849260a35",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7bdc94941c1e5951fb724cdd37563210a07bd0460086c740230e3b5488c44b23"
+        },
+        "nonvacuity": "An edge forces a negative least adjacency eigenvalue and therefore a positive cutoff. Every tested parameter gives an invertible equilibrium system, and the vertex equation forces at least one positive equilibrium score.",
+        "preparer": "site-publication-752007032ad028753f7d85074b7313522a89ebc9",
+        "reviewer": "site-review-8hZwxmrQ5aZKSvT3hLJpy8cUFrd_-8yOw7pt_EALa7M",
+        "source_sha256": "921ef3ec70bfbcdf12e2d7e088ee698cd14b8a2a2097e3bde194aa1796d94c60",
+        "target_digest": "4d2d9c24ab95687bcae3fd6dcf58f77e53d5e6ba5a66967d3665c23ae108d318"
+      },
       "source": {
         "authors": [
           "Yingying Zhang",
@@ -35,7 +59,7 @@
         "revision": "752007032ad028753f7d85074b7313522a89ebc9",
         "sha256": "921ef3ec70bfbcdf12e2d7e088ee698cd14b8a2a2097e3bde194aa1796d94c60"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4d2d9c24ab95687bcae3fd6dcf58f77e53d5e6ba5a66967d3665c23ae108d318"
     }
   }

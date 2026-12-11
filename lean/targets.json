@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-003101-9147-StarGraphsMinimizeDomiRankEntropy",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite connected simple graph on $N\\ge 2$ vertices, and let $S_N=K_{1,N-1}$ be the star of the same order. For each $x\\in(0,1)$, Zhang and Zhao conjecture that\n$$H_{S_N}\\!\\left(x\\sigma_{S_N}^{*}\\right)\\le H_G\\!\\left(x\\sigma_G^{*}\\right).$$\nHere $\\sigma_F^{*}$ is the stability cutoff of the graph $F$, and $H_F$ is its DomiRank entropy in bits. Dividing both sides by $\\log_2 N$ gives the comparison of normalized entropies in Remark 4.8.",
+          "title": "Do stars minimize DomiRank entropy at fixed relative competition?",
+          "value": "The conjecture asks for a lower bound on DomiRank entropy among connected graphs of a given order, attained by the star at each relative competition strength."
+        },
+        "zh": {
+          "statement": "设 $G$ 是一张有 $N\\ge 2$ 个顶点的有限连通简单图，$S_N=K_{1,N-1}$ 是同阶星图。张、赵两位作者猜想，对每个 $x\\in(0,1)$，都有\n$$H_{S_N}\\!\\left(x\\sigma_{S_N}^{*}\\right)\\le H_G\\!\\left(x\\sigma_G^{*}\\right).$$\n其中 $\\sigma_F^{*}$ 是图 $F$ 的稳定性上界，$H_F$ 是以比特为单位的 DomiRank 熵。两边同除以 $\\log_2 N$，即得到备注 4.8 对归一化熵的比较。",
+          "title": "相对竞争强度相同时，星图的 DomiRank 熵是否最小？",
+          "value": "这个猜想问，对于给定阶数和任一相对竞争强度，同阶星图的 DomiRank 熵是否给出所有连通图的熵下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yingying Zhang",
+          "Chengye Zhao"
+        ],
+        "locator": "Conjecture 4.7 and Remark 4.8 on page 14",
+        "path": "README.md",
+        "prior_credit": "Yingying Zhang and Chengye Zhao proposed the conjecture and reported numerical comparisons at matching relative competition strengths.",
+        "revision": "752007032ad028753f7d85074b7313522a89ebc9",
+        "sha256": "921ef3ec70bfbcdf12e2d7e088ee698cd14b8a2a2097e3bde194aa1796d94c60"
+      },
+      "state": "preparing",
+      "target_digest": "4d2d9c24ab95687bcae3fd6dcf58f77e53d5e6ba5a66967d3665c23ae108d318"
+    }
+  }
 }
